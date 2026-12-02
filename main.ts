@@ -29,8 +29,7 @@ for (const id of ids) {
   const [W, H] = d;
   let done = false;
   try {
-    const r = spawnSync(process.execPath, ['--single-threaded', selfDir + 'worker.mjs', String(parseInt(id.slice(1), 10))], {
-      timeout: 55000,
+    const r = spawnSync(process.execPath, ['--single-threaded', selfDir + 'worker.mjs', String(parseInt(id.slice(1), 10)), '30000', '1'], {
       maxBuffer: 1 << 20,
       stdio: ['ignore', 'ignore', 'ignore'],
     });
